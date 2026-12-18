@@ -1,0 +1,46 @@
+@font-face{font-family:DM;src:url(../fonts/DMSans_400Regular.woff);font-display:swap}
+@font-face{font-family:CM;src:url(../fonts/Cormorant_400Regular.woff);font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/DMMono_400Regular.woff);font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;min-height:100svh;isolation:isolate;background:#080910;font:1rem/1.35 DM,Arial,sans-serif;color:#f5eff0}
+.night{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+ background:radial-gradient(ellipse 43% 44% at 49% -4%,#4844738a,transparent),radial-gradient(ellipse 57% 67% at 0% 20%,#331e534d,transparent),radial-gradient(ellipse 50% 67% at 97% 80%,#163d5a59,transparent),url(../img/sky.webp) center/1180px}
+.night canvas{position:absolute;inset:-5%;width:110%;height:110%;animation:float 30s infinite alternate ease-in-out}
+@keyframes float{to{transform:translate(-2%,3%) scale(1.05)}}
+.key{position:absolute;width:0;height:0;overflow:hidden}
+main{width:min(90%,530px);margin:auto;padding:clamp(1.6rem,4svh,4rem) 0 max(2rem,env(safe-area-inset-bottom))}
+header{text-align:center}
+.halo{position:relative;display:grid;place-items:center;width:140px;height:74px;margin:auto;isolation:isolate}
+.halo i{position:absolute;inset:18% -6%;border-radius:50%;border:1px solid #98e5f357;transform:rotate(-19deg);z-index:-1}
+.halo i:nth-child(2){transform:rotate(16deg);border-color:#f7bd794d}
+.halo i:nth-child(3){transform:rotate(-4deg);inset:11% 7%;border-color:#c4b0ff57}
+.halo i:after{content:"";width:4.5px;height:4.5px;border-radius:50%;position:absolute;top:-2px;left:-2px;background:#def8ff;box-shadow:0 0 8px 2px #889fff;offset-path:ellipse(49.7% 49.8% at center);animation:circulate 11s linear infinite}
+.halo i:nth-child(2):after{background:#ffce99;box-shadow:0 0 8px 2px #ff94578f;animation:circulate 14s -5s linear reverse infinite}
+.halo i:nth-child(3):after{animation-duration:17s;animation-delay:-12s}
+@keyframes circulate{to{offset-distance:100%}}
+.halo img{filter:drop-shadow(0 0 17px #aaaeff82)}
+header h1{font:400 clamp(3.5rem,10vw,4.45rem)/1 CM,serif;letter-spacing:-.045em;margin:.36rem 0 .85rem}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+nav{display:grid;gap:1.52rem;margin-top:1.65rem}
+nav a,.inline,.inline a,h2{display:flex;align-items:center}
+.inline{gap:1.45rem;justify-content:center;font-size:.96rem;color:#e3deef}
+.inline a{gap:.45rem;padding:.28rem}
+nav a{background:linear-gradient(110deg,#181a2bf5,#11131ed9);border:1px solid #d4d8ff2b;border-radius:13px;padding:10px 15px 10px 10px;gap:1rem;font-size:1.1rem;transition:background .3s,border-color .3s}
+nav a+a{margin-top:9px}
+nav svg:last-child{margin-left:auto;color:#b5cbe4}
+nav img{border-radius:7px;width:87px;height:53px;object-fit:cover;background:#08090f}
+nav .cover{object-position:92% center}
+nav .home{border-color:#b5abed62;background:linear-gradient(105deg,#2c2649df,#122332db)}
+nav .home img{height:58px}
+nav small{display:block;font-size:.88rem;color:#b7b9ca;margin-top:2px}
+.badge{width:39px;height:39px;padding:8px;margin-inline:4px;border-radius:100%;background:#b9bcff10;color:#c4d9f4;stroke-width:1.45}
+h2{font:400 .81rem/1.46 Mono,monospace;letter-spacing:.125em;text-transform:uppercase;gap:.93rem;color:#f1cfb1;margin:0 0 .6rem}
+h2 span{order:1;color:#abbad0;font-size:.75rem}
+h2:after{content:"";flex:1;height:1px;background:#c8bdff30}
+a:hover{color:#b4ebff}nav a:hover{border-color:#99daffe0;background-color:#233757}
+a:focus-visible{outline:2px solid #fcc998;outline-offset:4px}
+@media(max-width:520px){main{padding-top:1.24rem}nav{gap:1.2rem;margin-top:1.22rem}nav a{gap:.87rem;font-size:1.03rem;padding:.56rem .8rem .56rem .56rem}nav img{width:75px;height:48px}nav small{font-size:.82rem}.halo{height:65px}.halo img{width:45px;height:45px}}
+@media(max-width:350px){nav a{gap:.68rem}nav img{width:62px}nav small{font-size:.78rem}.badge{margin:0}}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
