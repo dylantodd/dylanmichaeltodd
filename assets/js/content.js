@@ -5,7 +5,8 @@ window.STUDIO = {
   pieces: [
     {
       id: 'playstyle-lab', sections: ['lab'], kind: 'Research',
-      name: 'Playstyle Lab', image: 'assets/img/playstyle.webp',
+      name: 'Playstyle Lab', image: 'assets/img/playstyle.svg',
+      alt: 'A game controller powers a factory with glowing windows.',
       tags: ['Code','Games','Work'],
       description: 'What keeps you playing until two in the morning? Where could you find that same pull in your work?',
       github: 'https://github.com/dylantodd/playstyle-lab', privateRepo: true
@@ -21,8 +22,8 @@ window.STUDIO = {
       id: 'threshold', sections: ['art'], kind: 'Print',
       name: 'From Thought to Threshold', image: 'assets/img/score.webp', fit: 'contain',
       tags: ['Code','Print','Generative'],
-      description: 'A line from the first version of this site, plotted one letter at a time.',
-      url: 'editions/From-thought-to-threshold.svg', action: 'View print'
+      description: 'Type a word or phrase and watch it take shape, one letter at a time.',
+      interactive: 'threshold', action: 'Make a print'
     },
     {
       id: 'sleightwave', sections: ['art'], kind: 'Gloving',
@@ -32,9 +33,9 @@ window.STUDIO = {
       url: 'https://www.tiktok.com/@sleightwave', action: 'Watch on TikTok'
     },
     {
-      id: 'flowbiwan', sections: ['art'], kind: 'Saber & staff',
-      name: 'Flowbi-Wan', image: 'assets/img/flowbiwan.webp',
-      alt: 'A staff tracing two intersecting arcs of violet and cyan light.',
+      id: 'flowbiwan', sections: ['art'], kind: 'Saber',
+      name: 'Flowbi-Wan', image: 'assets/img/flowbiwan.svg',
+      alt: 'A single silver-blue saber traces an arc through a field of stars.',
       tags: ['Motion','Light','Flow arts'],
       url: 'https://www.tiktok.com/@flowbiwan', action: 'Watch on TikTok'
     }

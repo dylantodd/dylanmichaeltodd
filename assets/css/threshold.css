@@ -1,0 +1,83 @@
+/* The live edition. Keep styles inside the dialog and native page scrolling
+   intact when the viewer goes back to the gallery. */
+html:has(#threshold-dialog[open]){overflow:hidden;scrollbar-gutter:stable}
+#threshold-dialog{
+  --print-height:100dvh;
+  --print-top:0px;
+  --panel:clamp(336px,36vw,410px);
+  --pad:clamp(24px,3.3vw,44px);
+  --gap:clamp(20px,calc(var(--print-height)*.05),52px);
+  position:fixed;inset:calc(var(--print-top) + var(--print-height)*.5) 0 auto;
+  transform:translateY(-50%);margin:0 auto;padding:0;
+  width:min(1050px,94vw,calc(var(--panel) + var(--print-height)*.855));
+  max-width:calc(100vw - 20px);max-height:calc(var(--print-height) - 28px);
+  overflow:auto;overscroll-behavior:contain;
+  color:var(--bone);background:linear-gradient(110deg,#090a18 52%,#141b23);
+  border:1px solid #dee5ff32;border-radius:17px;box-shadow:0 36px 128px #0008;
+  grid-template-columns:minmax(0,1fr) var(--panel);
+  grid-template-rows:1fr auto 1fr;align-items:center;
+}
+#threshold-dialog[open]{display:grid}
+#threshold-dialog::backdrop{background:#04070dd9}
+#threshold-dialog :focus-visible{outline-offset:2px}
+#threshold-dialog button,#threshold-dialog a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+#threshold-dialog .print-close{
+  position:absolute;top:9px;right:9px;z-index:1;width:44px;border-radius:50%;color:#edeae4;
+}
+#threshold-dialog .print-close:hover{background:#ffffff10}
+#threshold-dialog svg{width:20px;height:20px;flex-shrink:0}
+#threshold-dialog .print-image{
+  grid-column:1;grid-row:1/4;background:#090a18;align-self:stretch;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);min-width:0;
+}
+#threshold-dialog .print-image img{width:100%;height:auto;aspect-ratio:1}
+#threshold-dialog :is(header,.print-editor,.print-save){padding-inline:var(--pad);grid-column:2;min-width:0}
+#threshold-dialog header{align-self:end;padding-top:46px}
+#threshold-dialog .label{color:#e5c9a3;font:400 .74rem/1.4 Mono,monospace;letter-spacing:.1em;text-transform:uppercase}
+#threshold-dialog h2{font-size:clamp(2.5rem,4vw,3.6rem);margin:.65rem 0 0}
+#threshold-dialog .print-editor{margin-block:var(--gap) calc(var(--gap)*.77)}
+#threshold-dialog label{color:var(--sub);font-size:.92rem}
+#threshold-dialog .print-line{display:flex;align-items:center;border-bottom:1px solid #bed3e555}
+#threshold-dialog .print-line:focus-within{border-bottom-color:var(--warm)}
+#threshold-dialog input{flex:1;min-width:0;margin:0;padding:.6rem 0;background:none;border:none;outline:none;font-size:1rem}
+#threshold-dialog .print-reset{width:44px;border-radius:50%;margin-right:-9px;color:#becdd3}
+#threshold-dialog .print-reset:hover{color:var(--warm)}
+#threshold-dialog .print-samples{display:flex;flex-wrap:wrap;gap:0 .3rem;justify-content:space-between;margin-top:.3rem}
+#threshold-dialog .print-samples button{font-size:.89rem;color:#bbccda;border-radius:5px}
+#threshold-dialog .print-samples button:is([aria-pressed=true],:hover){color:var(--warm);text-decoration:underline;text-underline-offset:5px}
+#threshold-dialog .print-save{align-self:start;display:flex;gap:.75rem;align-items:center;justify-content:space-between;padding-bottom:38px}
+#threshold-dialog .print-save a{
+  color:#0a1421;background:#e7d9c5;border-radius:3rem;font-size:.94rem;padding:.65rem 1.05rem;gap:.6rem;
+}
+#threshold-dialog .print-save a:hover{background:#fff0de}
+#threshold-dialog .print-save span{white-space:nowrap;color:#b5bcc3;font:.78rem Mono,monospace}
+@media(max-height:475px) and (min-width:700px){
+  #threshold-dialog{--gap:12px;--panel:350px;--pad:24px}
+  #threshold-dialog .label{display:none}
+  #threshold-dialog header{padding-top:20px;padding-right:46px}
+  #threshold-dialog h2{font-size:1.52rem;margin:0}
+  #threshold-dialog .print-save{padding-bottom:20px}
+}
+@media(max-width:699px){
+  #threshold-dialog{
+    --pad:clamp(14px,4.5vw,24px);
+    --gap:clamp(6px,calc(var(--print-height)*.018),17px);
+    width:min(calc(100vw - 22px),464px);max-height:calc(var(--print-height) - 18px);
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;
+    background:linear-gradient(#090a18 52%,#131a21);
+  }
+  #threshold-dialog :is(header,.print-editor,.print-save){grid-column:1}
+  #threshold-dialog .print-close{top:2px;right:2px}
+  #threshold-dialog header{grid-row:1;padding:var(--gap) 45px 0 var(--pad);min-height:43px;display:flex;align-items:center}
+  #threshold-dialog h2{margin:0;font-size:clamp(1.24rem,5.8vw,1.72rem)}
+  #threshold-dialog .label{display:none}
+  #threshold-dialog .print-image{grid-row:2}
+  #threshold-dialog .print-image img{width:clamp(110px,calc(var(--print-height) - 280px),100%)}
+  #threshold-dialog .print-editor{margin-block:var(--gap) 4px}
+  #threshold-dialog .print-samples{margin-top:.1rem}
+  #threshold-dialog .print-samples button{font-size:clamp(.81rem,3.7vw,.91rem)}
+  #threshold-dialog .print-save{padding-bottom:var(--pad)}
+}
+@media(max-width:340px){
+  #threshold-dialog .print-save a{font-size:.86rem;padding:.6rem .8rem;gap:.4rem}
+  #threshold-dialog .print-save span{font-size:.72rem}
+}

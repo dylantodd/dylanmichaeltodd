@@ -9,6 +9,8 @@
   <link rel="canonical" href="https://dylanmichaeltodd.com/">
   <link rel="icon" href="assets/img/stamp.png">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/threshold.css">
+  <script defer src="assets/js/threshold.js"></script>
   <script defer src="assets/js/content.js"></script>
   <script defer src="assets/js/orbit.js"></script>
   <script defer src="assets/js/light.js"></script>
@@ -33,7 +35,7 @@
     <a href="#scribbles" data-nav="scribbles" hidden>Scribbles</a>
     <a href="#art" data-nav="art">Art</a>
     <a href="#connect">Connect</a>
-    <a class="explore" href="links/index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 1 0-7-7L11 5m3 6a5 5 0 0 0-7-.1l-3 3a5 5 0 1 0 7 7l2-2"/></svg>Explore</a>
+    <a class="explore" href="links/index.html" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 1 0-7-7L11 5m3 6a5 5 0 0 0-7-.1l-3 3a5 5 0 1 0 7 7l2-2"/></svg>Explore</a>
   </nav>
 </header>
 <main>
@@ -63,22 +65,23 @@
     <div id="filters" hidden><div id="facets"></div><button type="button" id="reset">Clear</button></div>
     <div class="visually-hidden" id="result" role="status"></div>
     <div id="work"></div>
-    <noscript><p>Find my projects on <a href="https://github.com/dylantodd">GitHub</a> and on my <a href="links/index.html">links page</a>.</p></noscript>
+    <noscript><p>Find my projects on <a href="https://github.com/dylantodd" target="_blank" rel="noopener noreferrer">GitHub</a> and on my <a href="links/index.html" target="_blank" rel="noopener noreferrer">links page</a>.</p></noscript>
   </section>
   <section id="about" class="portrait wrap" aria-label="Dylan Michael Todd">
     <div class="photo"><img src="assets/img/studio.webp" alt="Dylan Todd, seated in low light" width="960" height="1280" loading="lazy"></div>
     <div class="aside">
       <span class="label">Rio Grande Valley, Texas</span>
       <h2>Dylan Todd</h2>
-      <p>I like the moment a pattern turns up somewhere it has no business being. A rhythm in a drawing. A question about work buried in a game. Sometimes I follow it far enough to leave something here.</p>
-      <div class="inline"><a href="https://www.chess.com/member/dmtodd"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20h12M9 17l1-7-3 2-3-2 5-5V2c6 0 10 6 8 15H9Z M11 7h.1"/></svg>Challenge me to a game of chess</a></div>
+      <p>I’ve always had more interests than time.</p>
+      <p>What keeps surprising me is how often they have something to do with each other.</p>
+      <div class="inline"><a href="https://www.chess.com/member/dmtodd" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20h12M9 17l1-7-3 2-3-2 5-5V2c6 0 10 6 8 15H9Z M11 7h.1"/></svg>Challenge me to a game of chess</a></div>
     </div>
   </section>
   <section class="wrap elsewhere" aria-labelledby="elsewhere">
     <h2 id="elsewhere"><span>Elsewhere</span></h2>
     <div class="sites">
-    <a href="https://therioflows.com/"><img src="assets/img/rio.jpg" width="1348" height="608" loading="lazy" alt=""><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8q4-5 10 0t10 0M2 13q4-5 10 0t10 0M2 18q4-5 10 0t10 0"/></svg>The Rio Flows<span>therioflows.com</span></div></a>
-    <a href="https://hyphalhealth.com/"><img src="assets/img/health.jpg" width="1348" height="608" loading="lazy" alt=""><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 13C1 9 6 3 12 3s11 6 9 10c-5 2-13 2-18 0ZM10 14l-1 5q3 3 6 0l-1-5m-8-1q0-2 5-5m7 5q0-2-5-5m-1 6V8"/></svg>Hyphal Health<span>hyphalhealth.com</span></div></a>
+    <a href="https://therioflows.com/" target="_blank" rel="noopener noreferrer"><img src="assets/img/rio.jpg" width="1348" height="608" loading="lazy" alt=""><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8q4-5 10 0t10 0M2 13q4-5 10 0t10 0M2 18q4-5 10 0t10 0"/></svg>The Rio Flows<span>therioflows.com</span></div></a>
+    <a href="https://hyphalhealth.com/" target="_blank" rel="noopener noreferrer"><img src="assets/img/health.jpg" width="1348" height="608" loading="lazy" alt=""><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 13C1 9 6 3 12 3s11 6 9 10c-5 2-13 2-18 0ZM10 14l-1 5q3 3 6 0l-1-5m-8-1q0-2 5-5m7 5q0-2-5-5m-1 6V8"/></svg>Hyphal Health<span>hyphalhealth.com</span></div></a>
     </div>
   </section>
   <div id="contact"></div>
@@ -89,15 +92,18 @@
         <label>Name<input type="text" maxlength="90" name="name" autocomplete="name" required></label>
         <label>Email<input type="email" maxlength="254" name="email" autocomplete="email" required></label>
       </div>
-      <label>Subject <span class="optional">Optional</span><input type="text" name="subject" maxlength="120"></label>
-      <label>Message<textarea name="message" rows="4" maxlength="3500" required></textarea></label>
+      <div class="halves">
+        <label>Subject <span class="optional">Optional</span><input type="text" name="subject" maxlength="120"></label>
+        <label>Link <span class="optional">Optional</span><input type="text" inputmode="url" autocomplete="url" autocorrect="off" autocapitalize="off" spellcheck="false" name="link" maxlength="800"></label>
+      </div>
+      <label class="note-text">Message<span id="remaining" hidden></span><textarea name="message" rows="4" maxlength="3500" required></textarea></label>
       <label class="trap" aria-hidden="true">Leave empty<input name="_honeypot" autocomplete="off" tabindex="-1"></label>
-      <div class="send"><button class="solid" type="submit">Send message</button><small role="status" id="status"></small></div>
+      <div class="send"><button class="solid" type="submit">Send message</button><div class="delivery"><small role="status" id="status"></small><button type="button" id="copy-note" hidden>Copy my note</button></div></div>
     </form>
   </section>
 </main>
 <footer class="wrap">
   <a href="#top"><img src="assets/img/stamp.png" width="36" height="36" alt="Back to top"></a>
-  <a href="https://github.com/dylantodd"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a><a href="https://www.instagram.com/dylanetall/"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r=".7"/></svg>Instagram</a><a href="links/index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 1 0-7-7L11 5m3 6a5 5 0 0 0-7-.1l-3 3a5 5 0 1 0 7 7l2-2"/></svg>Links</a>
+  <a href="https://github.com/dylantodd" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a><a href="https://www.instagram.com/dylanetall/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r=".7"/></svg>Instagram</a><a href="links/index.html" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 1 0-7-7L11 5m3 6a5 5 0 0 0-7-.1l-3 3a5 5 0 1 0 7 7l2-2"/></svg>Links</a>
 </footer>
 </body></html>

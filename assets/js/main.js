@@ -9,7 +9,17 @@
    const e=document.createElement(tag);if(text)e.textContent=text;
    if(cls)e.className=cls;return e;
  };
- const link=(label,url,cls)=>{let a=el('a',label,cls);a.href=url;return a};
+ const link=(label,url,cls)=>{
+    const a=el('a',label,cls);a.href=url;
+    if(!url.startsWith('#')){a.target='_blank';a.rel='noopener noreferrer'}
+    return a;
+ };
+ function editionButton(label,cls){
+    const b=el('button',label,cls);
+    b.type='button';b.setAttribute('aria-haspopup','dialog');
+    b.onclick=()=>window.openThreshold(b);
+    return b;
+ }
  const menu=id('menu');
  function showMenu(open){menu.setAttribute('aria-expanded',String(open));id('main-nav').classList.toggle('show',open);menu.textContent=open?'Close':'Menu'}
  menu.onclick=()=>showMenu(menu.getAttribute('aria-expanded')!=='true');
@@ -75,9 +85,10 @@
      article.dataset.piece=piece.id;
      if(piece.image&&!selected){
        const dest=piece.url||piece.github||(piece.body?'#read/'+piece.id:null);
-       const fig=dest?link('',dest,'plate'):el('div',null,'plate');
-       if(dest)fig.setAttribute('aria-label',piece.name+(piece.privateRepo?' · Private repository':''));
-       if(dest)fig.tabIndex=-1;
+       const isPrint=piece.interactive==='threshold';
+       const fig=isPrint?editionButton('','plate'):dest?link('',dest,'plate'):el('div',null,'plate');
+       if(dest||isPrint)fig.setAttribute('aria-label',piece.name+(piece.privateRepo?' · Private repository':''));
+       if(dest||isPrint)fig.tabIndex=-1;
        if(piece.download)fig.download=piece.download;
        const image=el('img');image.src=piece.image;image.alt=piece.alt||'';image.loading='lazy';
        if(piece.fit==='contain'||piece.kind==='Generative print')fig.classList.add('fit');
@@ -102,6 +113,11 @@
         player.src=piece.audio||piece.video;if(piece.video){player.playsInline=true;if(piece.image)player.poster=piece.image}
         player.addEventListener('play',()=>{if(id('sound').getAttribute('aria-pressed')==='true')id('sound').click()});
         body.append(player);
+     }
+     if(piece.interactive==='threshold'){
+       const b=editionButton(piece.action||'Open print','edition-action');
+       b.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3.6"/></svg>');
+       actions.append(b);
      }
      if(piece.url){
        const a=link(piece.action||'Open',piece.url,'underline');
